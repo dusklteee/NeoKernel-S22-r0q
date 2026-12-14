@@ -2,6 +2,22 @@
 
 All notable changes to NeoKernel for the Galaxy S22 (Snapdragon) are documented here.
 
+## [1.2 Beta] — 2026-12-13
+
+`uname` reports `5.10.260-NeoKernel-1.2-beta-SuSFS`.
+
+### Performance & power
+- **Eleven WildKernels patches**, the same set NeoKernel ships on the Galaxy S10:
+  F2FS tuning (shorter congestion timeout and urgent GC sleeps, larger fsync
+  batches), lower dentry/inode cache pressure, right-sized alarm wakelocks,
+  faster freeze/thaw, fewer PCIe PME wakeups, no redundant s2idle wakes, larger
+  socket buffers and less IRQ log spam. See the README for the full table.
+- Exported symbols and their CRCs are unchanged, so the stock vendor modules load
+  as before.
+
+### Notes
+- Tested on SM-S901E running One UI 9 (Android 17).
+
 ## [1.1 Beta] — 2026-12-13
 
 `uname` reports `5.10.260-NeoKernel-1.1-beta-SuSFS`.

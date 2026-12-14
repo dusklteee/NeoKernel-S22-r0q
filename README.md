@@ -47,6 +47,16 @@ KernelSU Next and SuSFS Built-in.
 ✅ **Throttling releases when the CPU cools down** — on the 8 Gen 1 the nine gold/prime temperature sensors share one cooling device, and the stock step-wise governor could only lower it to "the highest of the others minus one". After the first throttle at 85 °C, gold/prime stayed capped at **1324 / 1728 MHz** even with the CPU back at 50 °C, until a reboot. Each zone now releases from its own state, so full clocks come back as soon as the SoC cools
 ✅ **Throttling itself is untouched** — the 85 °C trip, the emergency trips (110–125 °C) and the hardware limits (LMH) are stock
 
+### 💾 Storage & Memory
+✅ **F2FS tuning** — shorter I/O congestion timeout, shorter urgent GC sleeps, larger fsync batches
+✅ **Lower dentry/inode cache pressure** — `vfs_cache_pressure` `100 → 50`, so file metadata stays cached longer
+
+### 🔋 Battery & Power
+✅ **Right-sized alarm wakelocks** — the wakeup event lasts as long as the timer actually needs, instead of a flat 2 s
+✅ **Faster freeze / thaw** — app suspend transitions no longer wait up to 20 s
+✅ **Fewer PCIe PME wakeups** — power-management polling backed off 4× (the S22's modem and Wi-Fi sit on PCIe)
+✅ **No redundant s2idle wakes** — suspend-to-idle is only woken on the transition that matters
+
 ### 🚀 Inherited from ZeroX
 NeoKernel is built on top of **ZeroX** (its `5.10.260` tree, with ZeroX v1.1's config), so it keeps everything that kernel brought over stock:
 
@@ -59,6 +69,27 @@ NeoKernel is built on top of **ZeroX** (its `5.10.260` tree, with ZeroX v1.1's c
 ### 🧹 Build & Image
 ✅ **Kernel-only installer** — only the `Image` inside the `boot` partition is replaced; `vendor_boot`, `dtbo` and the vendor modules stay stock
 ✅ **Same compiler as ZeroX** — Samsung/AOSP clang 12 (`r416183b`), on ZeroX v1.1's own config
+
+---
+
+### ⚙️ Additional patches
+
+A subset of the **WildKernels** patch set, the same eleven NeoKernel ships on the Galaxy S10.
+Individually small, aimed at latency and cache behaviour rather than throughput.
+
+| Patch | Purpose | Touches |
+|---|---|---|
+| `file_struct_8bytes_align` | Align file structures for better cache locality | `include/linux/fs.h` |
+| `reduce_cache_pressure` | Lower dentry/inode reclaim pressure | `fs/dcache.c` |
+| `minimise_wakeup_time` | Alarm wakelock sized to the real timer, not a flat 2 s | `kernel/time/alarmtimer.c` |
+| `reduce_gc_thread_sleep_time` | Shorter urgent GC sleeps for smoother UI | `fs/f2fs/gc.h` |
+| `f2fs_reduce_congestion` | Lower F2FS write contention | `fs/f2fs/f2fs.h` |
+| `f2fs_enlarge_min_fsync_blocks` | Larger fsync batches | `fs/f2fs/segment.h` |
+| `reduce_freeze_timeout` | Faster app freeze/unfreeze transitions | `kernel/power/process.c` |
+| `increase_sk_mem_packets` | Larger socket buffers for high-throughput networking | `include/net/sock.h` |
+| `reduce_pci_pme_wakeups` | Fewer PCIe power-management wakeups | `drivers/pci/pci.c` |
+| `avoid_extra_s2idle_wake_attempts` | Skip redundant suspend-to-idle wakes | `drivers/base/power/wakeup.c` |
+| `silence_irq_cpu_logspam` | Quieter dmesg on CPU hotplug | `kernel/irq/cpuhotplug.c` |
 
 ---
 
@@ -132,6 +163,7 @@ The full, GPL-compliant kernel source, with the build script, lives in its own *
 - [**sidex15/susfs4ksu-module**](https://github.com/sidex15/susfs4ksu-module) — SuSFS Manager.
 - [**vc-teahouse/Baseband-guard**](https://github.com/vc-teahouse/Baseband-guard) — partition write protection.
 - [**firelzrd/bore-scheduler**](https://github.com/firelzrd/bore-scheduler) — BORE scheduler.
+- [**WildKernels/kernel_patches**](https://github.com/WildKernels/kernel_patches) — the low-level patch set.
 - [**osm0sis/AnyKernel3**](https://github.com/osm0sis/AnyKernel3) — installer framework.
 
 ---
