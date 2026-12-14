@@ -6,7 +6,7 @@
 
 KernelSU Next and SuSFS Built-in.
 
-![Linux](https://img.shields.io/badge/Linux-5.10.248-orange?style=flat-square)
+![Linux](https://img.shields.io/badge/Linux-5.10.260-orange?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-16_–_17-3ddc84?style=flat-square)
 ![SoC](https://img.shields.io/badge/Snapdragon-8_Gen_1-d32f2f?style=flat-square)
 ![KernelSU-Next](https://img.shields.io/badge/KernelSU--Next-3.4.2-black?style=flat-square)
@@ -40,7 +40,7 @@ KernelSU Next and SuSFS Built-in.
 
 ### 🔐 Built-in root + hiding
 ✅ **KernelSU-Next `3.4.2`** (GKI) — root built into the kernel, no boot image patching needed
-✅ **SuSFS `2.3.0`** — shipped as a loadable module (LKM) built against this exact kernel, loaded at boot by a small KernelSU module (`sus_path`, `sus_mount`, `sus_kstat`, `try_umount`, `uname` spoofing...). Works with the [SuSFS Manager](https://github.com/sidex15/susfs4ksu-module) WebUI
+✅ **SuSFS `2.3.0`** — built into the kernel, ready from the first boot with nothing extra to install (`sus_path`, `sus_mount`, `sus_kstat`, `try_umount`, `uname` spoofing...). Works with the [SuSFS Manager](https://github.com/sidex15/susfs4ksu-module) WebUI
 ✅ **Baseband Guard** — an LSM that blocks writes to critical partitions (modem, EFS, bootloaders) from userspace, while `boot` stays flashable
 
 ### 🌡️ Thermal
@@ -48,7 +48,7 @@ KernelSU Next and SuSFS Built-in.
 ✅ **Throttling itself is untouched** — the 85 °C trip, the emergency trips (110–125 °C) and the hardware limits (LMH) are stock
 
 ### 🚀 Inherited from ZeroX
-NeoKernel is built on top of **ZeroX v1.1**, so it keeps everything that kernel brought over stock:
+NeoKernel is built on top of **ZeroX** (its `5.10.260` tree, with ZeroX v1.1's config), so it keeps everything that kernel brought over stock:
 
 ✅ **BORE scheduler** (Burst-Oriented Response Enhancer) — favours interactive, bursty tasks
 ✅ **TCP BBRv3** by default
@@ -88,18 +88,16 @@ NeoKernel is built on top of **ZeroX v1.1**, so it keeps everything that kernel 
 - A custom recovery (e.g. OrangeFox or TWRP).
 
 **Steps**
-1. Download both zips from the [Releases](../../releases) page:
-   `NeoKernel-<version>-r0q.zip` (the kernel) and `NeoKernel-S22-SuSFS-<version>.zip` (the SuSFS loader).
+1. Download `NeoKernel-<version>-r0q.zip` from the [Releases](../../releases) page.
 2. Reboot into your custom recovery and **back up the `boot` partition**.
 3. Flash the kernel zip through **ADB sideload**, or through **Install** in the recovery.
 4. Reboot to system.
 5. Install the [**KernelSU-Next Manager `3.4.2`**](https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2) app to manage root.
-6. In the manager, go to **Modules → Install** and pick `NeoKernel-S22-SuSFS-<version>.zip`, then reboot.
-7. *(Optional)* Install the [SuSFS Manager](https://github.com/sidex15/susfs4ksu-module/releases/latest) module to configure SuSFS from a WebUI.
+6. *(Optional)* Install the [SuSFS Manager](https://github.com/sidex15/susfs4ksu-module/releases/latest) module to configure SuSFS from a WebUI.
 
 > [!NOTE]
-> The SuSFS loader is tied to the kernel it was released with: always update both
-> zips together. On any other kernel it simply does nothing.
+> Coming from **1.0 Beta**? SuSFS is now part of the kernel: uninstall the old
+> **NeoKernel SuSFS loader** module from the KernelSU-Next manager.
 
 > [!NOTE]
 > If you get stuck on a bootloop, restore the `boot` backup from step 2 in your
@@ -111,7 +109,7 @@ NeoKernel is built on top of **ZeroX v1.1**, so it keeps everything that kernel 
 
 NeoKernel is a set of patches on top of the ZeroX kernel tree:
 
-- **Base:** [Yoro1836/android_kernel_samsung_sm8450](https://github.com/Yoro1836/android_kernel_samsung_sm8450) (ZeroX v1.1, Samsung's S22 kernel merged with `android12-5.10-lts`)
+- **Base:** [Yoro1836/android_kernel_samsung_sm8450](https://github.com/Yoro1836/android_kernel_samsung_sm8450) (ZeroX, Samsung's S22 kernel merged with `android12-5.10-lts` up to `5.10.260`)
 - **Toolchain:** Samsung/AOSP clang 12 `r416183b` (`LLVM=1 LLVM_IAS=1`)
 
 Every change made on top of the base is summarized in

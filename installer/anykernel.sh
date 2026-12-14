@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=NeoKernel 1.0 Beta SuSFS (Galaxy S22 Snapdragon, KSU-Next) by dusklte
+kernel.string=NeoKernel 1.1 Beta SuSFS (Galaxy S22 Snapdragon, KSU-Next) by dusklte
 do.devicecheck=1
 do.modules=0
 do.systemless=0

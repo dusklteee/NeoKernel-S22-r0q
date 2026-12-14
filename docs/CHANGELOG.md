@@ -2,6 +2,25 @@
 
 All notable changes to NeoKernel for the Galaxy S22 (Snapdragon) are documented here.
 
+## [1.1 Beta] — 2026-12-13
+
+`uname` reports `5.10.260-NeoKernel-1.1-beta-SuSFS`.
+
+### Root & hiding
+- **SuSFS `2.3.0` is now built into the kernel.** The separate loader zip is gone:
+  SuSFS is up from the first boot, before any module runs, and there's nothing
+  extra to install or keep in sync with the kernel. Users coming from 1.0 Beta
+  should uninstall the old **NeoKernel SuSFS loader** module.
+
+### Kernel
+- **Linux `5.10.248` → `5.10.260`**, from ZeroX's tree (12 upstream LTS releases):
+  security and stability fixes across networking, Bluetooth, Wi-Fi, USB, audio,
+  ext4 and f2fs. Exported symbols and their CRCs are identical to 1.0 Beta, so the
+  stock vendor modules load exactly as before.
+
+### Notes
+- Tested on SM-S901E running One UI 9 (Android 17).
+
 ## [1.0 Beta] — 2026-12-13
 
 First public build. `uname` reports `5.10.248-NeoKernel-1.0-beta-SuSFS`.
